@@ -25,12 +25,14 @@ export default function Hero({ lang, Img }) {
   const oil = get('huile-cheveux'), argan = get('huile-argan'), salt = get('sel-rose')
 
   return (
+    <>
     <section id="top" className="relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 end-[-10%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(160,30,50,.45),transparent_65%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute bottom-0 start-[-15%] h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(227,180,138,.10),transparent_65%)]" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 md:grid-cols-[1.05fr_1fr] md:py-20">
-        <div className="hero-in">
+      <div className="relative mx-auto flex flex-col max-w-6xl items-center gap-8 px-4 py-6 md:grid md:gap-12 md:grid-cols-[1.05fr_1fr] md:py-20">
+        
+<div className="hero-in order-2 w-full md:order-none">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.2em] text-gold">
             <span className="h-1.5 w-1.5 rounded-full bg-gold" /> {ar ? 'مستحضرات تجميل طبيعية' : 'Cosmétiques naturels'}
           </span>
@@ -61,33 +63,37 @@ export default function Hero({ lang, Img }) {
             </p>
           )}
 
-          <ul className="mt-8 grid grid-cols-3 gap-3 border-t border-gold/15 pt-6">
-            {trust.map(([ic, label]) => (
-              <li key={ic} className="flex flex-col items-center gap-2 text-center text-xs text-cream/80 sm:flex-row sm:text-start">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold">
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICON[ic]}</svg>
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
+          
         </div>
 
-        <div className="relative mx-auto w-full max-w-md hero-in [animation-delay:.15s]">
-          <div aria-hidden="true" className="absolute -inset-3 rounded-t-full border border-gold/25" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border-2 border-gold/60 shadow-[0_0_90px_rgba(227,180,138,.25)]">
-            <Img src={oil.image} label="AURENA" alt={oil.n[i]} eager />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-wine-dark/90 to-transparent p-5 pt-16 text-center">
+        <div className="relative mx-auto w-full max-w-md hero-in order-1 md:order-none [animation-delay:.15s]">
+          <div aria-hidden="true" className="absolute -inset-3 rounded-full border border-gold/25 md:rounded-t-full" />
+          <div className="relative aspect-square md:aspect-[4/5] overflow-hidden rounded-full border-2 border-gold/60 shadow-[0_0_90px_rgba(227,180,138,.25)] md:rounded-t-full">
+            <div className="absolute inset-0 flex items-center justify-center md:hidden">
+  <div className="flex h-[68%] w-[68%] items-center justify-center rounded-full border border-gold/50 bg-wine-dark/70 p-5 shadow-[0_0_40px_rgba(227,180,138,.18)] backdrop-blur-[2px]">
+    <img
+      src="/images/logo.webp"
+      alt="Aurena Cosmetics"
+      className="h-full w-full rounded-full object-contain"
+      fetchPriority="high"
+    />
+  </div>
+</div>
+
+<div className="hidden h-full w-full md:block">
+  <Img src={oil.image} label="AURENA" alt={oil.n[i]} eager />
+</div>
+            <div className="absolute inset-x-0 bottom-0 hidden md:block bg-gradient-to-t from-wine-dark/90 to-transparent p-5 pt-16 text-center">
               <p className="font-display text-2xl text-cream">{oil.n[i]}</p>
               <p className="text-sm font-semibold text-gold">{oil.price} {t.cur}</p>
             </div>
           </div>
 
-          <div className="float absolute -start-2 top-[18%] w-28 overflow-hidden rounded-2xl border border-gold/50 bg-wine-dark shadow-2xl sm:-start-12 sm:w-32">
+          <div className="float absolute -start-2 top-[18%] w-20 overflow-hidden rounded-2xl border border-gold/50 bg-wine-dark shadow-2xl sm:-start-12 sm:w-32">
             <div className="aspect-square"><Img src={argan.image} label="Argan" alt={argan.n[i]} /></div>
             <p className="px-2 py-1.5 text-center text-[11px] font-semibold text-gold">{argan.n[i]}</p>
           </div>
-          <div className="float absolute -end-2 bottom-[22%] w-28 overflow-hidden rounded-2xl border border-gold/50 bg-wine-dark shadow-2xl [animation-delay:1.5s] sm:-end-10 sm:w-32">
+          <div className="float absolute -end-2 bottom-[22%] w-20 overflow-hidden rounded-2xl border border-gold/50 bg-wine-dark shadow-2xl [animation-delay:1.5s] sm:-end-10 sm:w-32">
             <div className="aspect-square"><Img src={salt.image} label="Sel" alt={salt.n[i]} /></div>
             <p className="px-2 py-1.5 text-center text-[11px] font-semibold text-gold">{salt.n[i]}</p>
           </div>
@@ -99,5 +105,51 @@ export default function Hero({ lang, Img }) {
         </div>
       </div>
     </section>
+    <section id="quality" className="relative border-y border-gold/15 bg-white/[.025] py-10 md:py-14">
+      <div className="mx-auto max-w-6xl px-4">
+
+        <div className="mb-8 text-center">
+          <p className="eyebrow">
+            {ar ? 'أورينا' : 'AURENA COSMETICS'}
+          </p>
+
+          <h2 className="mt-2 font-display text-3xl gold-text md:text-5xl">
+            {ar ? 'الجودة' : 'Qualité'}
+          </h2>
+
+          <div className="rule mx-auto mt-4 w-24" />
+        </div>
+
+        <ul className="grid grid-cols-3 gap-3 md:gap-6">
+          {trust.map(([ic, label]) => (
+            <li
+              key={ic}
+              className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-gold/20 bg-wine-dark/40 px-2 py-5 text-center md:p-8"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/40 bg-gold/[.05] text-gold md:h-16 md:w-16">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5 md:h-7 md:w-7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {ICON[ic]}
+                </svg>
+              </span>
+
+              <p className="text-xs font-medium leading-relaxed text-cream/90 md:text-base">
+                {label}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+      </div>
+    </section>
+    </>
   )
 }

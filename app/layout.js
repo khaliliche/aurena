@@ -1,8 +1,8 @@
 import './globals.css'
-import { Cormorant_Garamond, Jost, Tajawal } from 'next/font/google'
+import { Cormorant_Garamond, Inter, Tajawal } from 'next/font/google'
 import { SITE_URL } from '../lib/config'
-const display = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' })
-const body = Jost({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const display = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' })
+const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 const ar = Tajawal({ subsets: ['arabic'], weight: ['400', '500', '700'], variable: '--font-ar', display: 'swap' })
 const title = 'Aurena Cosmetics | Soins naturels au Maroc'
 const description = 'Huile pour cheveux, huile d’argan, gommages et sels de bain naturels Aurena. Livraison au Maroc, paiement à la livraison.'

@@ -11,60 +11,98 @@ const ICONS = {
 export default function Spotlight({ lang, onAdd }) {
   const p = PRODUCTS.find((x) => x.id === S.id)
   if (!p) return null
+
   const i = lang === 'ar' ? 1 : 0
   const ar = i === 1
-  return (
-    <section id="vedette" className="mx-auto max-w-4xl px-4 py-12">
-      <div className="card grid gap-0 md:grid-cols-[300px_1fr]">
-        <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto">
-          <picture className="contents">
-            <source srcSet={p.image.replace(/\.jpg$/, '.webp')} type="image/webp" />
-            <img src={p.image} alt={p.n[i]} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-          </picture>
-          <span className="absolute start-3 top-3 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-wine-dark">★ {S.badge[i]}</span>
-        </div>
 
-        <div className="p-5 md:p-8">
-          <h2 className="font-display text-3xl leading-tight gold-text md:text-4xl">{S.title[i]}</h2>
-          <p className="mt-2 text-cream/75">{S.sub[i]}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-4">
-            <span className="text-2xl font-semibold text-gold">{p.price} {ar ? 'درهم' : 'DH'}</span>
-            <button className="btn px-5 py-2.5 text-sm" onClick={() => onAdd(p.id)}>{ar ? 'أضف إلى السلة' : 'Ajouter au panier'}</button>
+  const panel = "w-full overflow-hidden rounded-[26px] border border-gold/30 bg-[#f6ece2] text-[#321018] md:w-full"
+
+  return (
+    <section id="vedette" className="mx-auto max-w-6xl px-4 py-12">
+
+      <div className="mb-7 text-center">
+        <p className="text-[10px] font-semibold uppercase tracking-[.3em] text-gold">
+          AURENA COSMETICS
+        </p>
+
+        <h2 className="mt-3 font-display text-4xl gold-text">
+          {ar ? 'منتجنا المميز' : 'Notre best-seller'}
+        </h2>
+
+        <div className="mx-auto mt-4 h-px w-20 bg-gold/50" />
+
+        
+      </div>
+
+      <div className="mx-auto w-full max-w-lg">
+
+        {/* CARD 1: PRODUCT */}
+
+        <article className={panel}>
+
+          <div className="relative aspect-square overflow-hidden bg-[#45101c]">
+
+            <picture className="contents">
+              <source
+                srcSet={p.image.replace(/\.jpg$/, '.webp')}
+                type="image/webp"
+              />
+
+              <img
+                src={p.image}
+                alt={p.n[i]}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </picture>
+
+            <span className="absolute start-4 top-4 rounded-full bg-gold px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-wine-dark">
+              ★ {S.badge[i]}
+            </span>
+
           </div>
 
-          <div className="rule mt-6" />
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-            {S.benefits.map((b) => (
-              <li key={b.t[0]} className="flex gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold">
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[b.icon]}</svg>
+          <div className="p-5">
+
+            <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#98704d]">
+              {ar ? 'العناية بالشعر' : 'RITUEL CAPILLAIRE'}
+            </p>
+
+            <h3 className="mt-2 font-display text-3xl leading-tight">
+              {S.title[i]}
+            </h3>
+
+            <p className="mt-3 text-sm leading-relaxed text-[#82666a]">
+              {S.sub[i]}
+            </p>
+
+            <div className="mt-5 border-t border-[#321018]/10 pt-5">
+
+              <p className="font-display text-4xl font-semibold text-[#5a0f1a]">
+                {p.price}
+                <span className="ms-1 text-xl">
+                  {ar ? 'درهم' : 'DH'}
                 </span>
-                <span className="text-sm"><span className="block font-semibold">{b.t[i]}</span><span className="text-cream/65">{b.d[i]}</span></span>
-              </li>
-            ))}
-          </ul>
+              </p>
 
-          <div className="rule mt-6" />
-          <h3 className="mt-6 font-display text-xl text-gold">{ar ? 'طريقة الاستعمال' : "Mode d'emploi"}</h3>
-          <ol className="mt-3 space-y-3">
-            {S.steps.map((s, k) => (
-              <li key={k} className="flex items-start gap-3 text-sm">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-xs font-bold text-wine-dark">{k + 1}</span>
-                <span className="pt-1 text-cream/85">{s[i]}</span>
-              </li>
-            ))}
-          </ol>
+              <button
+                type="button"
+                onClick={() => onAdd(p.id)}
+                className="mt-4 min-h-[52px] w-full rounded-xl bg-[#5a0f1a] px-4 py-3 text-sm font-semibold text-[#f6ece2] transition hover:bg-[#741d2a] active:scale-[.98]"
+              >
+                {ar ? 'أضف إلى السلة' : 'Ajouter au panier'}
+              </button>
 
-          {S.ingredients.length > 0 && (
-            <>
-              <h3 className="mt-6 font-display text-xl text-gold">{ar ? 'المكونات' : 'Ingrédients'}</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {S.ingredients.map((g) => <span key={g[0]} className="rounded-full border border-gold/30 px-3 py-1 text-xs text-gold">{g[i]}</span>)}
-              </div>
-            </>
-          )}
-        </div>
+            </div>
+
+          </div>
+
+        </article>
+
+        
+
       </div>
+
     </section>
   )
 }

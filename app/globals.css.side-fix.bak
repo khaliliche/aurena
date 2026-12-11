@@ -1,0 +1,1516 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { background: radial-gradient(900px 500px at 80% -5%, #5c1120 0%, transparent 60%), #1a0408; color: #f6ece2; font-family: var(--font-body), sans-serif; }
+[dir='rtl'] body { font-family: var(--font-ar), var(--font-body), sans-serif; }
+.font-display { font-family: var(--font-display), serif; }
+.gold-text { background: linear-gradient(90deg, #f3d1ae, #c98f63, #f3d1ae); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ph { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; padding: 1rem; text-align: center; background: linear-gradient(145deg, #5a0f1a, #2a060b); color: #e3b48a; font-family: var(--font-display), serif; font-size: 1.1rem; }
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-full bg-gold px-6 py-3 font-semibold text-wine-dark transition hover:brightness-110; }
+  .btn-s { @apply rounded-full bg-gold px-4 py-2 text-sm font-semibold text-wine-dark hover:brightness-110; }
+  .btn-o { @apply inline-flex items-center justify-center rounded-full border border-gold/50 px-6 py-3 text-gold; }
+  .card { @apply overflow-hidden rounded-2xl border border-gold/20 bg-white/[.04]; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.35em] text-gold/80; }
+  .sec-title { @apply mt-2 font-display text-3xl gold-text md:text-4xl; }
+  .rule { height: 1px; background: linear-gradient(90deg, transparent, rgba(227,180,138,.55), transparent); }
+  .qty { @apply h-9 w-9 rounded-full border border-gold/40 text-gold; }
+}
+:focus-visible { outline: 2px solid #e3b48a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@keyframes hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.hero-in { animation: hero-in .8s ease-out both; }
+.float { animation: float 5s ease-in-out infinite; }
+
+
+/* ===== AURENA MOBILE POLISH START ===== */
+
+@media (max-width: 767px) {
+
+  html {
+    scroll-padding-top: 76px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Consistent section spacing */
+
+  #quality,
+  #vedette,
+  #ingredients,
+  #packs,
+  #products,
+  #avis {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  #quality > div,
+  #ingredients > div:not([aria-hidden="true"]) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #vedette,
+  #packs,
+  #products,
+  #avis {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Hero spacing */
+
+  #top > div.relative {
+    padding-top: 24px;
+    padding-bottom: 32px;
+    gap: 28px;
+  }
+
+  #top h1 {
+    font-size: clamp(32px, 9vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+  }
+
+  /* Consistent section headings */
+
+  main section h2 {
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -.015em;
+  }
+
+  main section h3 {
+    line-height: 1.25;
+  }
+
+  main .eyebrow {
+    font-size: 10px;
+    letter-spacing: .22em;
+    line-height: 1.6;
+  }
+
+  /* Better Arabic typography */
+
+  [dir="rtl"] main h1,
+  [dir="rtl"] main h2,
+  [dir="rtl"] main h3 {
+    font-family: var(--font-ar), sans-serif;
+    letter-spacing: normal;
+    line-height: 1.4;
+  }
+
+  /* Readable descriptions */
+
+  #top .hero-in > p:not(.eyebrow),
+  #ingredients h2 + p,
+  #packs article h3 + p,
+  #vedette article h3 + p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Consistent product cards */
+
+  #products article,
+  #packs article,
+  #vedette article,
+  #avis figure {
+    border-radius: 20px;
+    min-width: 0;
+  }
+
+  #products article > div:last-child {
+    padding: 12px;
+  }
+
+  #products article h3 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+
+  #products article > div:last-child > div:last-child {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 12px;
+  }
+
+  #products article .btn-s {
+    width: 100%;
+    min-height: 48px;
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+
+  #products article s {
+    font-size: 11px;
+  }
+
+  /* Comfortable shopping buttons */
+
+  .btn,
+  .btn-o {
+    min-height: 48px;
+    font-size: 14px;
+    border-radius: 14px;
+  }
+
+  #packs article button,
+  #vedette article button {
+    min-height: 52px;
+    border-radius: 14px;
+    font-size: 14px;
+  }
+
+  .qty {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Compact mobile navigation */
+
+  header {
+    background: rgba(26, 4, 8, .94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  header > div {
+    padding: 8px 16px;
+    gap: 8px;
+  }
+
+  header a[href="#top"] {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  header a[href="#top"] > span:first-child {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  header a[href="#top"] .font-display {
+    font-size: 19px;
+    letter-spacing: .15em;
+  }
+
+  header > div > div:last-child {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  header button {
+    min-height: 44px;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  /* Quality section */
+
+  #quality ul {
+    gap: 8px;
+  }
+
+  #quality li {
+    min-width: 0;
+    padding: 16px 6px;
+    border-radius: 16px;
+  }
+
+  #quality li > span {
+    width: 40px;
+    height: 40px;
+  }
+
+  #quality li p {
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* Natural ingredients image */
+
+  #ingredients img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 18px;
+  }
+
+  /* Smooth horizontal swiping */
+
+  #packs .snap-x,
+  #avis .snap-x,
+  #vedette .snap-x {
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  #packs .snap-x::-webkit-scrollbar,
+  #avis .snap-x::-webkit-scrollbar,
+  #vedette .snap-x::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Compact floating social buttons */
+
+  #floating-socials a {
+    width: 42px;
+    height: 42px;
+  }
+
+  #floating-socials a svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  #floating-socials {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+  }
+
+  #floating-socials a[aria-label="Instagram"] {
+    position: fixed;
+    left: 12px;
+    right: auto;
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Sticky order ticket */
+
+  #sticky-order {
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 8px;
+  }
+
+  #sticky-order button {
+    min-height: 54px;
+    border-radius: 14px;
+  }
+
+  /* Checkout inputs: prevent iPhone automatic zoom */
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  /* Compact footer with clearance for sticky ordering */
+
+  footer {
+    margin-top: 16px;
+    padding-top: 20px;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+
+  footer a {
+    font-size: 12px;
+  }
+
+}
+
+/* Extra-small phones */
+
+@media (max-width: 360px) {
+
+  header a[href="#top"] .font-display {
+    font-size: 16px;
+    letter-spacing: .1em;
+  }
+
+  header button {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  main section h2 {
+    font-size: 30px;
+  }
+
+  #products article h3 {
+    font-size: 18px;
+  }
+
+  #quality li p {
+    font-size: 10px;
+  }
+
+}
+
+/* ===== AURENA MOBILE POLISH END ===== */
+
+
+/* ===== AURENA REVIEWS SWIPE START ===== */
+
+@media (max-width: 767px) {
+
+  #avis .snap-x {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    padding: 8px 16px 24px;
+    margin-inline: -16px;
+    margin-top: 24px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  #avis .snap-x::-webkit-scrollbar {
+    display: none;
+  }
+
+  #avis .snap-x > figure {
+    flex: 0 0 86%;
+    width: 86%;
+    min-width: 0;
+    box-sizing: border-box;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    border-radius: 22px;
+    padding: 24px;
+    min-height: 210px;
+    background: #fffdf9;
+    border: 1px solid rgba(176, 122, 79, .15);
+    box-shadow: 0 8px 24px rgba(90, 15, 26, .07);
+  }
+
+  #avis blockquote {
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  #avis figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(176, 122, 79, .15);
+  }
+
+  #avis figcaption > span:first-child {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  #avis figcaption > span:last-child {
+    min-width: 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+}
+
+/* ===== AURENA REVIEWS SWIPE END ===== */
+
+
+/* ===== AURENA VISUAL RHYTHM START ===== */
+
+body {
+  background: #1a0408;
+}
+
+#main {
+  background: #1a0408;
+}
+
+/* Remove harsh section separators */
+
+#main > .rule {
+  display: none;
+}
+
+/* 01 — Hero: rich and immersive */
+
+#top {
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(120, 28, 50, .28),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #250910 0%,
+      #1a0408 100%
+    );
+}
+
+/* 02 — Quality: quiet and minimal */
+
+#quality {
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  padding-top: 28px;
+  padding-bottom: 36px;
+}
+
+#quality li {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#quality li > span {
+  background: rgba(227, 180, 138, .04);
+  border-color: rgba(227, 180, 138, .25);
+}
+
+#quality .rule {
+  display: none;
+}
+
+/* 03 — Ingredients: strong editorial visual */
+
+#ingredients {
+  background: linear-gradient(
+    180deg,
+    #1a0408 0%,
+    #300b14 45%,
+    #1a0408 100%
+  );
+}
+
+#ingredients img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#ingredients h2 {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+#ingredients a {
+  box-shadow: 0 6px 25px rgba(227, 180, 138, .09);
+}
+
+/* 04 — Best seller: photography comes first */
+
+#vedette {
+  position: relative;
+  background: transparent;
+}
+
+#vedette article {
+  border-color: rgba(227, 180, 138, .15);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .12);
+}
+
+#vedette article h3 {
+  letter-spacing: -.015em;
+}
+
+/* 05 — Packs: warm luxury atmosphere */
+
+#packs {
+  position: relative;
+  isolation: isolate;
+}
+
+#packs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(120, 28, 50, .12),
+    transparent 75%
+  );
+}
+
+#packs article {
+  border-color: rgba(227, 180, 138, .25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+}
+
+#packs article h3 {
+  letter-spacing: -.015em;
+}
+
+/* 06 — Products: clean and consistent */
+
+#products {
+  background: transparent;
+}
+
+#products article {
+  background: rgba(255, 255, 255, .025);
+  border: 1px solid rgba(227, 180, 138, .14);
+  box-shadow: none;
+}
+
+#products article img {
+  transition: transform .4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  
+
+}
+
+/* 07 — Reviews: elegant ivory contrast */
+
+#main > div:has(> #avis) {
+  background: linear-gradient(
+    180deg,
+    #eaddcf 0%,
+    #f6ece2 12%,
+    #f6ece2 88%,
+    #eaddcf 100%
+  );
+}
+
+#avis figure {
+  background: #fffdf9;
+  border: 1px solid rgba(176, 122, 79, .12);
+  box-shadow: 0 8px 25px rgba(90, 15, 26, .05);
+}
+
+#avis h2 {
+  color: #5a0f1a;
+}
+
+/* 08 — Footer: smooth dark finish */
+
+footer {
+  margin-top: 0;
+  border-top: none;
+  background: linear-gradient(
+    180deg,
+    #250910,
+    #190609
+  );
+}
+
+/* Reduce excessive decorative elements */
+
+#quality .eyebrow,
+#packs .eyebrow,
+#products .eyebrow,
+#ingredients .eyebrow,
+#vedette .eyebrow {
+  letter-spacing: .22em;
+}
+
+#packs .rule,
+#products .rule,
+#vedette .rule {
+  width: 48px;
+  opacity: .55;
+}
+
+/* Mobile visual rhythm */
+
+@media (max-width: 767px) {
+
+  #top {
+    padding-bottom: 8px;
+  }
+
+  #quality {
+    padding-top: 20px;
+    padding-bottom: 28px;
+  }
+
+  #ingredients {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+
+  #vedette {
+    padding-top: 40px;
+    padding-bottom: 32px;
+  }
+
+  #packs {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+
+  #products {
+    padding-top: 40px;
+    padding-bottom: 44px;
+  }
+
+  #avis {
+    padding-top: 44px;
+    padding-bottom: 32px;
+  }
+
+  #quality h2 {
+    font-size: 28px;
+  }
+
+  #ingredients h2 {
+    font-size: 36px;
+    line-height: 1.12;
+  }
+
+  #vedette h2,
+  #packs h2,
+  #products h2,
+  #avis h2 {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  #packs > div:first-child,
+  #vedette > div:first-child {
+    margin-bottom: 24px;
+  }
+
+  #products > div:first-child {
+    margin-bottom: 16px;
+  }
+
+  #ingredients img {
+    border-radius: 16px;
+  }
+
+  #quality ul {
+    gap: 6px;
+  }
+
+  #quality li {
+    padding: 8px 4px;
+  }
+
+  #quality li p {
+    font-size: 11px;
+  }
+
+}
+
+/* Desktop spacing */
+
+@media (min-width: 768px) {
+
+  #quality {
+    padding-block: 48px;
+  }
+
+  #ingredients,
+  #vedette,
+  #packs,
+  #products,
+  #avis {
+    padding-block: 72px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #products article img {
+    transition: none;
+  }
+
+}
+
+/* ===== AURENA VISUAL RHYTHM END ===== */
+
+
+/* ===== AURENA MICRO-INTERACTIONS START ===== */
+
+/* Gentle floating hero products */
+
+@keyframes aurena-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+#top .float {
+  animation-name: aurena-float;
+  animation-duration: 6s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Elegant initial hero entrance */
+
+#top .hero-in {
+  animation-duration: .65s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Reveal sections naturally while scrolling */
+
+@keyframes aurena-section-reveal {
+  from {
+    opacity: .25;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aurena-reveal {
+  animation: aurena-section-reveal .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Champagne gold shimmer on sticky order button */
+
+@keyframes aurena-shimmer {
+  0%, 10% {
+    transform: translateX(-180%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(480%) skewX(-20deg);
+  }
+}
+
+#sticky-order button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#sticky-order button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 25%;
+  height: 200%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, .32),
+    transparent
+  );
+  transform: translateX(-180%) skewX(-20deg);
+  animation: aurena-shimmer 1.5s ease-in-out 2s 1 both;
+}
+
+/* Subtle product photograph zoom */
+
+#products article img,
+#packs article img,
+#vedette article img {
+  transition: scale .55s cubic-bezier(.22, 1, .36, 1);
+  transform-origin: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  #products article:hover img,
+  #packs article:hover img,
+  #vedette article:hover img {
+    scale: 1.035;
+  }
+
+  #packs article,
+  #products article,
+  #vedette article {
+    transition:
+      border-color .25s ease,
+      box-shadow .3s ease;
+  }
+
+  #packs article:hover,
+  #products article:hover,
+  #vedette article:hover {
+    border-color: rgba(227, 180, 138, .45);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .15);
+  }
+
+}
+
+/* Refined button interactions */
+
+.btn,
+.btn-s,
+.btn-o,
+#sticky-order button,
+#packs article button,
+#vedette article button {
+  transition:
+    filter .2s ease,
+    scale .2s ease,
+    background-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.btn:active,
+.btn-s:active,
+.btn-o:active,
+#sticky-order button:active,
+#packs article button:active,
+#vedette article button:active {
+  scale: .985;
+}
+
+/* Swipe pagination dots */
+
+.aurena-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.aurena-dots:empty {
+  display: none;
+}
+
+.aurena-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.aurena-dot span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(227, 180, 138, .3);
+  transition:
+    width .25s ease,
+    background-color .25s ease;
+}
+
+.aurena-dot.is-active span {
+  width: 22px;
+  background: #e3b48a;
+}
+
+#avis .aurena-dot span {
+  background: rgba(90, 15, 26, .2);
+}
+
+#avis .aurena-dot.is-active span {
+  background: #7a2636;
+}
+
+@media (max-width: 767px) {
+
+  #packs .snap-x,
+  #avis .snap-x {
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  #packs .snap-x > article,
+  #avis .snap-x > figure {
+    scroll-snap-stop: always;
+  }
+
+}
+
+@media (min-width: 768px) {
+
+  .aurena-dots {
+    display: none;
+  }
+
+}
+
+/* Elegant cart drawer opening */
+
+@keyframes aurena-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aurena-drawer-in {
+  from {
+    opacity: .4;
+    transform: translateX(var(--aurena-drawer-offset, 24px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+[dir="rtl"] {
+  --aurena-drawer-offset: -24px;
+}
+
+div:has(> aside[role="dialog"]) > div:first-child {
+  animation: aurena-backdrop-in .25s ease-out;
+}
+
+aside[role="dialog"] {
+  animation: aurena-drawer-in .32s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: -12px 0 50px rgba(0, 0, 0, .25);
+}
+
+@keyframes aurena-mobile-drawer-in {
+  from {
+    opacity: .5;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+
+  aside[role="dialog"] {
+    animation-name: aurena-mobile-drawer-in;
+  }
+
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .aurena-reveal,
+  #top .float,
+  #top .hero-in,
+  #sticky-order button::after,
+  aside[role="dialog"],
+  div:has(> aside[role="dialog"]) > div:first-child {
+    animation: none !important;
+  }
+
+  #packs .snap-x,
+  #avis .snap-x {
+    scroll-behavior: auto;
+  }
+
+  #products article img,
+  #packs article img,
+  #vedette article img {
+    scale: 1 !important;
+    transition: none !important;
+  }
+
+  .aurena-dot span {
+    transition: none !important;
+  }
+
+}
+
+/* ===== AURENA MICRO-INTERACTIONS END ===== */
+
+
+/* ===== AURENA TYPOGRAPHY START ===== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Luxury display typography */
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+}
+
+main h1,
+main h2,
+main h3,
+aside[role="dialog"] h2,
+footer h2,
+footer h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Main hero headline */
+
+#top h1 {
+  font-size: clamp(42px, 5.5vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  font-weight: 500;
+}
+
+/* Section headings */
+
+#quality h2,
+#ingredients h2,
+#vedette h2,
+#packs h2,
+#products h2,
+#avis h2 {
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+
+/* Natural ingredients editorial headline */
+
+#ingredients h2 {
+  font-weight: 500;
+}
+
+#ingredients h2 .italic {
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Product and pack names */
+
+#products article h3 {
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  font-weight: 600;
+}
+
+#packs article h3,
+#vedette article h3 {
+  font-size: 34px;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+
+/* Premium small uppercase labels */
+
+main .eyebrow {
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  line-height: 1.7;
+}
+
+/* Make gold accents clearer and more readable */
+
+.gold-text {
+  background-image: linear-gradient(
+    110deg,
+    #f6d8b8 0%,
+    #e3b48a 50%,
+    #f6d8b8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Comfortable paragraph typography */
+
+#top .hero-in > p:not(.eyebrow),
+#ingredients h2 + p,
+#packs article h3 + p,
+#vedette article h3 + p {
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 400;
+  letter-spacing: -.005em;
+}
+
+/* Product prices */
+
+#products article b,
+#packs article b,
+#vedette article b,
+#sticky-order button {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#products article s,
+#packs article s {
+  font-weight: 400;
+  font-size: 12px;
+  text-decoration-thickness: 1px;
+}
+
+/* Consistent shopping button typography */
+
+.btn,
+.btn-s,
+.btn-o,
+#packs article button,
+#vedette article button,
+#sticky-order button,
+aside[role="dialog"] button {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.4;
+}
+
+.btn,
+.btn-o {
+  font-size: 14px;
+}
+
+.btn-s {
+  font-size: 13px;
+}
+
+/* Header brand identity */
+
+header a[href="#top"] .font-display {
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1;
+}
+
+header nav a,
+header button {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Quality section */
+
+#quality li p {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+/* Customer testimonials */
+
+#avis blockquote {
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  font-style: italic;
+  letter-spacing: -.01em;
+}
+
+#avis figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#avis figcaption b,
+#avis figcaption strong {
+  font-weight: 600;
+}
+
+/* Checkout form */
+
+input,
+textarea,
+select {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+aside[role="dialog"] h2 {
+  font-size: 36px;
+  line-height: 1.15;
+}
+
+aside[role="dialog"] label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Compact luxury footer */
+
+footer a {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+footer p {
+  line-height: 1.6;
+}
+
+/* ==========================================
+   MOBILE TYPOGRAPHY
+   ========================================== */
+
+@media (max-width: 767px) {
+
+  body {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  #top h1 {
+    font-size: clamp(38px, 10.5vw, 48px);
+    line-height: 1.06;
+  }
+
+  #quality h2 {
+    font-size: 30px;
+  }
+
+  #ingredients h2 {
+    font-size: clamp(34px, 9vw, 42px);
+    line-height: 1.1;
+  }
+
+  #vedette h2,
+  #packs h2,
+  #products h2,
+  #avis h2 {
+    font-size: 36px;
+    line-height: 1.12;
+  }
+
+  #packs article h3,
+  #vedette article h3 {
+    font-size: 29px;
+    line-height: 1.15;
+  }
+
+  #products article h3 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  #top .hero-in > p:not(.eyebrow),
+  #ingredients h2 + p,
+  #packs article h3 + p,
+  #vedette article h3 + p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  #quality li p {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  header a[href="#top"] .font-display {
+    font-size: 21px;
+    letter-spacing: .14em;
+  }
+
+  header button {
+    font-size: 12px;
+  }
+
+  #sticky-order button {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  #avis blockquote {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  #top h1 {
+    font-size: 36px;
+  }
+
+  #vedette h2,
+  #packs h2,
+  #products h2,
+  #avis h2 {
+    font-size: 31px;
+  }
+
+  #products article h3 {
+    font-size: 19px;
+  }
+
+  header a[href="#top"] .font-display {
+    font-size: 17px;
+  }
+
+}
+
+/* ==========================================
+   ARABIC TYPOGRAPHY
+   ========================================== */
+
+html[dir="rtl"] body {
+  font-family: var(--font-ar), sans-serif;
+  line-height: 1.85;
+}
+
+html[dir="rtl"] main .font-display,
+html[dir="rtl"] aside[role="dialog"] .font-display,
+html[dir="rtl"] main h1,
+html[dir="rtl"] main h2,
+html[dir="rtl"] main h3,
+html[dir="rtl"] footer h3 {
+  font-family: var(--font-ar), sans-serif;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+html[dir="rtl"] #top h1,
+html[dir="rtl"] #ingredients h2,
+html[dir="rtl"] #quality h2,
+html[dir="rtl"] #packs h2,
+html[dir="rtl"] #products h2,
+html[dir="rtl"] #vedette h2,
+html[dir="rtl"] #avis h2 {
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+html[dir="rtl"] main .eyebrow,
+html[dir="rtl"] .btn,
+html[dir="rtl"] .btn-s,
+html[dir="rtl"] .btn-o,
+html[dir="rtl"] #sticky-order button,
+html[dir="rtl"] #packs article button,
+html[dir="rtl"] #vedette article button,
+html[dir="rtl"] aside[role="dialog"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea,
+html[dir="rtl"] #avis blockquote {
+  font-family: var(--font-ar), sans-serif;
+  letter-spacing: normal;
+  line-height: 1.65;
+}
+
+html[dir="rtl"] #avis blockquote {
+  font-style: normal;
+}
+
+html[dir="rtl"] main .eyebrow {
+  font-size: 12px;
+}
+
+/* ===== AURENA TYPOGRAPHY END ===== */
+
+
+/* ===== AURENA PRODUCT IMAGE FIX START ===== */
+
+/* Fix cut / cropped product photos in the products section */
+
+#products article {
+  overflow: hidden;
+}
+
+#products .product-shot {
+  aspect-ratio: 1 / 1.12;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding: 22px 18px 12px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(133, 16, 38, .55), transparent 58%),
+    linear-gradient(180deg, #4b0d18 0%, #2b0810 100%);
+  border-bottom: 1px solid rgba(227, 180, 138, .12);
+}
+
+#products .product-shot picture,
+#products .product-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#products .product-shot img {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .28));
+}
+
+#products article:hover .product-shot img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 767px) {
+
+  #products .product-shot {
+    aspect-ratio: 1 / 1.08;
+    padding: 18px 12px 10px;
+  }
+
+  #products .product-shot img {
+    object-position: center bottom !important;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #products article:hover .product-shot img {
+    transform: none;
+  }
+
+}
+
+/* ===== AURENA PRODUCT IMAGE FIX END ===== */

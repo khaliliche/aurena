@@ -1,3 +1,4 @@
+import { SwipeDots } from './MotionEffects'
 import { REVIEWS, REVIEW_TOTAL } from '../lib/reviews'
 
 const Stars = ({ n = 5, className = '' }) => (
@@ -36,7 +37,8 @@ export default function Reviews({ lang }) {
             </figure>
           ))}
         </div>
-      </section>
+          <SwipeDots lang={lang} />
+    </section>
     </div>
   )
 }
