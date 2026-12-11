@@ -1904,3 +1904,625 @@ html[dir="rtl"] #products article.salt-card > div:first-child::after {
 }
 
 /* ===== AURENA SALT BACKGROUND END ===== */
+
+
+/* ===== AURENA QUALITY REDESIGN START ===== */
+
+#quality {
+  position: relative;
+  overflow: hidden;
+  padding: 38px 24px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(137, 48, 65, .18),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #351019,
+      #45151f 50%,
+      #351019
+    );
+  border-top: 1px solid rgba(227, 180, 138, .15);
+  border-bottom: 1px solid rgba(227, 180, 138, .15);
+}
+
+#quality > div {
+  max-width: 1050px;
+  margin-inline: auto;
+}
+
+/* Compact heading */
+
+#quality > div > div:first-child {
+  margin-bottom: 26px;
+}
+
+#quality .eyebrow {
+  color: #d5ac8b;
+  font-size: 10px;
+  letter-spacing: .28em;
+}
+
+#quality h2 {
+  margin-top: 6px;
+  font-size: 38px;
+  line-height: 1.1;
+}
+
+#quality .rule {
+  display: none;
+}
+
+/* Desktop cards */
+
+#quality ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#quality li {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 100px;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid rgba(227, 180, 138, .18);
+  border-radius: 16px;
+  background: rgba(255, 235, 215, .035);
+  text-align: start;
+  transition:
+    background .3s ease,
+    border-color .3s ease;
+}
+
+#quality li > span {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(227, 180, 138, .35);
+  background: rgba(227, 180, 138, .07);
+  color: #edc49e;
+}
+
+#quality li svg {
+  width: 24px;
+  height: 24px;
+}
+
+#quality li p {
+  margin: 0;
+  color: #f6ece2;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  #quality li:hover {
+    background: rgba(227, 180, 138, .08);
+    border-color: rgba(227, 180, 138, .4);
+  }
+
+}
+
+/* Tablet */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  #quality li {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 16px 12px;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  #quality {
+    padding: 26px 16px;
+  }
+
+  #quality > div {
+    padding: 0;
+  }
+
+  #quality > div > div:first-child {
+    margin-bottom: 20px;
+  }
+
+  #quality h2 {
+    font-size: 30px;
+  }
+
+  #quality .eyebrow {
+    font-size: 9px;
+  }
+
+  #quality ul {
+    gap: 8px;
+  }
+
+  #quality li {
+    flex-direction: column;
+    justify-content: center;
+    min-height: 110px;
+    gap: 10px;
+    padding: 14px 6px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  #quality li > span {
+    width: 38px;
+    height: 38px;
+  }
+
+  #quality li svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  #quality li p {
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #quality li {
+    transition: none;
+  }
+
+}
+
+/* ===== AURENA QUALITY REDESIGN END ===== */
+
+
+/* ===== AURENA DESKTOP POLISH START ===== */
+
+@media (min-width: 1024px) {
+
+  /* Compact spacing between all sections */
+
+  #top,
+  #quality,
+  #ingredients,
+  #vedette,
+  #packs,
+  #products,
+  #avis {
+    margin-block: 0;
+    padding-block: 28px;
+  }
+
+  #main > .rule {
+    display: none;
+  }
+
+  /* Smaller, consistent section headings */
+
+  #quality h2,
+  #ingredients h2,
+  #vedette h2,
+  #packs h2,
+  #products h2,
+  #avis h2 {
+    font-size: 36px;
+    line-height: 1.15;
+    margin-top: 8px;
+  }
+
+  main .eyebrow {
+    font-size: 10px;
+    letter-spacing: .2em;
+  }
+
+  /* HERO: compact two-column layout */
+
+  #top > div.relative {
+    max-width: 1000px;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    padding: 16px 32px 24px;
+  }
+
+  #top h1 {
+    font-size: clamp(40px, 3.4vw, 52px);
+    line-height: 1.1;
+    margin-top: 16px;
+  }
+
+  #top .hero-in > p {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-top: 12px;
+  }
+
+  #top .hero-in > a {
+    margin-top: 18px;
+  }
+
+  #top .hero-in > div.flex {
+    margin-top: 18px;
+  }
+
+  #top .hero-in.relative {
+    max-width: 310px;
+  }
+
+  #top .float {
+    width: 88px;
+    border-radius: 12px;
+  }
+
+  #top .float p {
+    font-size: 10px;
+  }
+
+  /* QUALITY: slim horizontal trust section */
+
+  #quality {
+    padding: 22px 24px;
+  }
+
+  #quality > div {
+    max-width: 1000px;
+  }
+
+  #quality > div > div:first-child {
+    margin-bottom: 18px;
+  }
+
+  #quality h2 {
+    font-size: 30px;
+  }
+
+  #quality ul {
+    gap: 12px;
+  }
+
+  #quality li {
+    flex-direction: row;
+    justify-content: center;
+    min-height: 68px;
+    padding: 12px 16px;
+    gap: 12px;
+    border-radius: 12px;
+    text-align: start;
+  }
+
+  #quality li > span {
+    width: 40px;
+    height: 40px;
+  }
+
+  #quality li svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  #quality li p {
+    font-size: 13px;
+  }
+
+  /* INGREDIENTS: editorial side-by-side layout
+     instead of a huge vertical poster */
+
+  #ingredients > div:not([aria-hidden="true"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 56px;
+    row-gap: 14px;
+    max-width: 940px;
+    padding: 8px 24px;
+  }
+
+  #ingredients > div:not([aria-hidden="true"]) > div:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+  }
+
+  #ingredients > div:not([aria-hidden="true"]) > div:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 100%;
+    max-width: 320px;
+    margin: 0;
+  }
+
+  #ingredients > div:not([aria-hidden="true"]) > div:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    margin: 0 auto;
+  }
+
+  #ingredients > div:not([aria-hidden="true"]) > div:nth-child(4) {
+    display: none;
+  }
+
+  #ingredients h2 {
+    font-size: 38px;
+    line-height: 1.15;
+  }
+
+  #ingredients img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  #ingredients a {
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  /* BEST SELLER: horizontal product presentation */
+
+  #vedette {
+    max-width: 980px;
+  }
+
+  #vedette > div:first-child {
+    margin-bottom: 20px;
+  }
+
+  #vedette article {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    width: 100%;
+    max-width: 780px;
+    margin-inline: auto;
+    align-items: center;
+  }
+
+  #vedette article > div:first-child {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+  }
+
+  #vedette article > div:first-child img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  #vedette article > div:last-child {
+    padding: 28px;
+  }
+
+  #vedette article h3 {
+    font-size: 30px;
+  }
+
+  #vedette article button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  /* PACKS: smaller balanced cards */
+
+  #packs {
+    max-width: 1000px;
+  }
+
+  #packs > div:first-child {
+    margin-bottom: 20px;
+  }
+
+  #packs .snap-x {
+    max-width: 820px;
+    gap: 20px;
+    padding-bottom: 0;
+    align-items: stretch;
+  }
+
+  #packs article {
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+  }
+
+  #packs article > div:first-child {
+    padding-top: 38px;
+    padding-bottom: 12px;
+  }
+
+  #packs article > div:last-child {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+  }
+
+  #packs article h3 {
+    font-size: 27px;
+  }
+
+  #packs article h3 + p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  #packs article details {
+    margin-top: 12px;
+  }
+
+  #packs article button {
+    min-height: 44px;
+    font-size: 13px;
+    padding-block: 10px;
+  }
+
+  /* PRODUCTS: compact three-column catalog */
+
+  #products {
+    max-width: 1060px;
+    padding-inline: 24px;
+  }
+
+  #products > div:first-child {
+    margin-bottom: 16px;
+  }
+
+  #products > div.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 960px;
+    margin: 22px auto 0;
+  }
+
+  #products article {
+    min-width: 0;
+    border-radius: 16px;
+  }
+
+  #products article > div:first-child {
+    width: 100%;
+  }
+
+  #products article > div:last-child {
+    padding: 16px;
+  }
+
+  #products article h3 {
+    font-size: 23px;
+    line-height: 1.15;
+  }
+
+  #products article .flex-wrap {
+    gap: 4px;
+  }
+
+  #products article .flex-wrap > span {
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+
+  #products article > div:last-child > div:last-child {
+    padding-top: 12px;
+    gap: 8px;
+  }
+
+  #products article .btn-s {
+    min-height: 40px;
+    font-size: 12px;
+    padding: 9px 14px;
+  }
+
+  /* REVIEWS: compact testimonials */
+
+  #avis {
+    max-width: 1000px;
+  }
+
+  #avis .snap-x {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+    padding-bottom: 0;
+  }
+
+  #avis figure {
+    min-width: 0;
+    min-height: 0;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  #avis figure > span:first-child {
+    font-size: 34px;
+  }
+
+  #avis blockquote {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  #avis figcaption {
+    margin-top: 14px;
+    gap: 10px;
+  }
+
+  #avis figcaption > span:first-child {
+    width: 34px;
+    height: 34px;
+  }
+
+  #avis > div:first-child > p:last-child {
+    margin-top: 14px;
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  /* Compact desktop navigation */
+
+  header > div {
+    max-width: 1100px;
+    padding-block: 8px;
+  }
+
+  header a[href="#top"] .font-display {
+    font-size: 23px;
+  }
+
+  header nav a {
+    font-size: 12px;
+  }
+
+  /* Compact footer */
+
+  footer {
+    margin-top: 0;
+    padding: 18px 24px;
+  }
+
+  footer img {
+    width: 40px;
+    height: 40px;
+  }
+
+  footer a {
+    font-size: 12px;
+  }
+
+  /* Smaller floating social buttons */
+
+  #floating-socials a {
+    width: 44px;
+    height: 44px;
+  }
+
+  #floating-socials a svg {
+    width: 23px;
+    height: 23px;
+  }
+
+}
+
+/* ===== AURENA DESKTOP POLISH END ===== */
