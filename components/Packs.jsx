@@ -34,35 +34,42 @@ export default function Packs({ lang, onAdd, Img }) {
   const live = PROMO.endsAt && new Date(PROMO.endsAt).getTime() > Date.now()
   return (
     <section id="packs" className="mx-auto max-w-6xl px-4 py-12">
-      <h2 className="font-display text-4xl gold-text">{t.packsT}</h2>
-      <p className="mb-8 mt-1 text-cream/70">{t.packsS}</p>
+      <div className="mb-8 text-center">
+        <p className="eyebrow">{ar ? 'عروض حصرية' : 'Offres exclusives'}</p>
+        <h2 className="sec-title">{t.packsT}</h2>
+        <div className="rule mx-auto mt-4 w-40" />
+        <p className="mt-3 text-sm text-cream/70">{t.packsS}</p>
+      </div>
       <Countdown ar={ar} />
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="mx-auto flex max-w-4xl flex-col gap-5">
         {PACKS.map((p) => {
           const worth = p.items.reduce((s, id) => s + get(id).price, 0)
           const pct = Math.round((1 - p.price / worth) * 100)
           return (
-            <article key={p.id} className={`card relative ${p.best ? 'border-gold/70 shadow-[0_0_50px_rgba(227,180,138,.18)]' : ''}`}>
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <Img src={p.image} label={p.n[i]} alt={p.n[i]} />
-                <div className="absolute start-3 top-3 flex flex-col items-start gap-2">
-                  {p.best && <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-wine-dark">★ {ar ? 'الأكثر مبيعاً' : 'Le plus vendu'}</span>}
-                  {live && <span className="rounded-full bg-wine px-3 py-1 text-xs font-bold text-gold">{t.limited}</span>}
-                </div>
-                <span className="absolute end-3 top-3 flex h-14 w-14 items-center justify-center rounded-full bg-wine text-sm font-bold text-gold ring-2 ring-gold/60">-{pct}%</span>
+            <article key={p.id} className={`card relative grid grid-cols-[116px_1fr] sm:grid-cols-[210px_1fr] md:grid-cols-[250px_1fr] ${p.best ? 'border-gold/60 shadow-[0_0_40px_rgba(227,180,138,.12)]' : ''}`}>
+              <div className="relative bg-black/30">
+                <div className="aspect-[4/5] h-full w-full overflow-hidden"><Img src={p.image} label={p.n[i]} alt={p.n[i]} /></div>
+                <span className="absolute end-2 top-2 flex h-10 w-10 items-center justify-center rounded-full bg-ruby text-[11px] font-bold text-white ring-1 ring-gold/60 sm:h-12 sm:w-12 sm:text-xs">-{pct}%</span>
               </div>
-              <div className="p-5">
-                <h3 className="font-display text-2xl">{p.n[i]}</h3>
-                <p className="mt-1 text-sm text-cream/75">{p.items.map((id) => get(id).n[i]).join(' · ')}</p>
-                <div className="mt-4 space-y-1.5 rounded-xl border border-gold/20 bg-black/20 p-4 text-sm">
-                  <div className="flex justify-between text-cream/70"><span>{ar ? `ثمن ${p.items.length} منتجات بشكل منفصل` : `${p.items.length} produits achetés séparément`}</span><s>{dh(worth)}</s></div>
-                  <div className="flex justify-between text-lg font-semibold text-gold"><span>{ar ? 'ثمن الباك' : 'Prix du pack'}</span><span>{dh(p.price)}</span></div>
-                  <div className="flex justify-between border-t border-gold/15 pt-1.5 font-semibold"><span>{t.save}</span><span className="text-gold">{dh(worth - p.price)}</span></div>
+              <div className="flex min-w-0 flex-col p-4 sm:p-6">
+                <div className="flex flex-wrap items-center gap-2">
+                  {p.best && <span className="rounded-full bg-gold px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-wine-dark">★ {ar ? 'الأكثر مبيعاً' : 'Le plus vendu'}</span>}
+                  {live && <span className="rounded-full border border-gold/50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold">{t.limited}</span>}
                 </div>
-                {p.best && PROMO.stock > 0 && <p className="mt-3 text-sm font-semibold text-gold">🔥 {ar ? `بقي ${PROMO.stock} فقط في المخزون` : `Plus que ${PROMO.stock} en stock`}</p>}
-                <div className="mt-4 flex items-center justify-between gap-3">
-                  <p className="text-xs text-cream/70">✓ {t.free}</p>
-                  <button className="btn" onClick={() => onAdd(p.id)}>{t.add}</button>
+                <h3 className="mt-2 font-display text-2xl leading-tight sm:text-3xl">{p.n[i]}</h3>
+                <p className="mt-1 line-clamp-2 text-xs text-cream/65 sm:text-sm">{p.items.map((id) => get(id).n[i]).join(' · ')}</p>
+                <div className="rule my-4" />
+                <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <s className="block text-sm text-cream/50">{dh(worth)}</s>
+                    <span className="whitespace-nowrap font-display text-3xl font-semibold text-gold sm:text-4xl">{dh(p.price)}</span>
+                    <span className="mt-0.5 block text-xs font-semibold text-gold/80">{t.save} {dh(worth - p.price)}</span>
+                  </div>
+                  <button className="btn w-full px-5 py-2.5 text-sm sm:w-auto" onClick={() => onAdd(p.id)}>{t.add}</button>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-cream/65">
+                  <span className="text-sage">✓ {t.free}</span>
+                  {p.best && PROMO.stock > 0 && <span className="font-semibold text-ruby-light">🔥 {ar ? `بقي ${PROMO.stock} فقط` : `Plus que ${PROMO.stock} en stock`}</span>}
                 </div>
               </div>
             </article>

@@ -12,6 +12,9 @@ body { background: radial-gradient(900px 500px at 80% -5%, #5c1120 0%, transpare
   .btn-s { @apply rounded-full bg-gold px-4 py-2 text-sm font-semibold text-wine-dark hover:brightness-110; }
   .btn-o { @apply inline-flex items-center justify-center rounded-full border border-gold/50 px-6 py-3 text-gold; }
   .card { @apply overflow-hidden rounded-2xl border border-gold/20 bg-white/[.04]; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.35em] text-gold/80; }
+  .sec-title { @apply mt-2 font-display text-3xl gold-text md:text-4xl; }
+  .rule { height: 1px; background: linear-gradient(90deg, transparent, rgba(227,180,138,.55), transparent); }
   .qty { @apply h-9 w-9 rounded-full border border-gold/40 text-gold; }
 }
 :focus-visible { outline: 2px solid #e3b48a; outline-offset: 2px; }

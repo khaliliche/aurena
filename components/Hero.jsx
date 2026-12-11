@@ -44,7 +44,7 @@ export default function Hero({ lang, Img }) {
               <span className="block font-semibold">{pack.n[i]}</span>
               <span className="text-sm"><b className="text-gold">{pack.price} {t.cur}</b> <s className="ms-1 text-cream/55">{worth} {t.cur}</s></span>
             </span>
-            <span dir="ltr" className="rounded-full bg-wine px-3 py-1 text-sm font-bold text-gold ring-1 ring-gold/50">-{pct}%</span>
+            <span dir="ltr" className="rounded-full bg-ruby px-3 py-1 text-sm font-bold text-white ring-1 ring-gold/50">-{pct}%</span>
           </a>
 
           <div className="mt-7 flex flex-wrap gap-3">

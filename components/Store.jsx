@@ -10,6 +10,7 @@ import Packs from './Packs'
 import Hero from './Hero'
 import Needs from './Needs'
 
+const Rule = () => <div aria-hidden="true" className="rule mx-auto max-w-5xl" />
 const ALL = [...PRODUCTS, ...PACKS]
 const get = (id) => ALL.find((x) => x.id === id)
 
@@ -115,12 +116,15 @@ export default function Store() {
       <main id="main">
         <Hero lang={lang} Img={Img} />
 
+        <Rule />
         <Packs lang={lang} onAdd={add} Img={Img} />
+        <Rule />
 
         <Spotlight lang={lang} onAdd={add} />
+        <Rule />
 
         <section id="products" className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-4xl gold-text">{t.prodT}</h2>
+          <div className="text-center"><p className="eyebrow">{lang === 'ar' ? 'منتجاتنا' : 'Nos produits'}</p><h2 className="sec-title">{t.prodT}</h2><div className="rule mx-auto mt-4 w-40" /></div>
           <Needs value={need} onChange={setNeed} lang={lang} />
           <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
             {PRODUCTS.filter((p) => !need || p.cat?.includes(need)).map((p) => (
