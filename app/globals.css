@@ -19,3 +19,7 @@ body { background: radial-gradient(900px 500px at 80% -5%, #5c1120 0%, transpare
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+@keyframes hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.hero-in { animation: hero-in .8s ease-out both; }
+.float { animation: float 5s ease-in-out infinite; }

@@ -3,6 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 import { CONFIG } from '../lib/config'
 import { PRODUCTS, PACKS } from '../lib/products'
 import { T } from '../lib/i18n'
+import TopBar from './TopBar'
+import Reviews from './Reviews'
+import Spotlight from './Spotlight'
+import Packs from './Packs'
+import Hero from './Hero'
+import Needs from './Needs'
 
 const ALL = [...PRODUCTS, ...PACKS]
 const get = (id) => ALL.find((x) => x.id === id)
@@ -23,6 +29,7 @@ export default function Store() {
   const [f, setF] = useState({ name: '', phone: '', city: '', address: '' })
   const [err, setErr] = useState('')
   const [toast, setToast] = useState(false)
+  const [need, setNeed] = useState('')
   const t = T[lang]
   const i = lang === 'ar' ? 1 : 0
   const dh = (n) => `${n} ${t.cur}`
@@ -89,7 +96,7 @@ export default function Store() {
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[70] focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-wine-dark">{lang === 'ar' ? 'انتقل إلى المحتوى' : 'Aller au contenu'}</a><header className="sticky top-0 z-40 border-b border-gold/20 bg-wine-dark/90 backdrop-blur">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[70] focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-wine-dark">{lang === 'ar' ? 'انتقل إلى المحتوى' : 'Aller au contenu'}</a><TopBar lang={lang} /><header className="sticky top-0 z-40 border-b border-gold/20 bg-wine-dark/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <a href="#top" className="flex items-center gap-3">
             <span className="h-10 w-10 overflow-hidden rounded-full border border-gold/50"><Img src="/images/logo.jpg" label="A" /></span>
@@ -106,50 +113,17 @@ export default function Store() {
       </header>
 
       <main id="main">
-        <section id="top" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-24">
-          <div>
-            <p className="mb-3 text-xs uppercase tracking-[.4em] text-gold">Aurena Cosmetics</p>
-            <h1 className="font-display text-5xl leading-tight gold-text md:text-7xl">{t.hero}</h1>
-            <p className="mt-5 max-w-md text-cream/80">{t.sub}</p>
-            <div className="mt-8 flex flex-wrap gap-3"><a href="#packs" className="btn">{t.cta}</a><a href="#products" className="btn-o">{t.products}</a></div>
-          </div>
-          <div className="mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-full border-2 border-gold/60 shadow-[0_0_80px_rgba(227,180,138,.25)]"><Img src="/images/logo.jpg" label="AURENA" alt="Aurena Cosmetics" eager /></div>
-        </section>
+        <Hero lang={lang} Img={Img} />
 
-        <section id="packs" className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-4xl gold-text">{t.packsT}</h2>
-          <p className="mb-8 mt-1 text-cream/70">{t.packsS}</p>
-          <div className="grid gap-6 md:grid-cols-2">
-            {PACKS.map((p) => {
-              const worth = p.items.reduce((s, id) => s + get(id).price, 0)
-              return (
-                <article key={p.id} className="card">
-                  <div className="relative aspect-[4/5] overflow-hidden">
-                    <Img src={p.image} label={p.n[i]} alt={p.n[i]} />
-                    <span className="absolute start-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-bold text-wine-dark">{t.limited}</span>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-display text-2xl">{p.n[i]}</h3>
-                    <p className="mt-1 text-sm text-cream/75">{p.items.map((id) => get(id).n[i]).join(' · ')}</p>
-                    <div className="mt-4 flex items-end justify-between gap-3">
-                      <div>
-                        <span className="text-3xl font-semibold text-gold">{dh(p.price)}</span>
-                        <s className="ms-2 text-sm text-cream/70">{dh(worth)}</s>
-                        <p className="text-xs text-gold">{t.save} {dh(worth - p.price)} · {t.free}</p>
-                      </div>
-                      <button className="btn" onClick={() => add(p.id)}>{t.add}</button>
-                    </div>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
-        </section>
+        <Packs lang={lang} onAdd={add} Img={Img} />
+
+        <Spotlight lang={lang} onAdd={add} />
 
         <section id="products" className="mx-auto max-w-6xl px-4 py-12">
           <h2 className="font-display text-4xl gold-text">{t.prodT}</h2>
+          <Needs value={need} onChange={setNeed} lang={lang} />
           <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
-            {PRODUCTS.map((p) => (
+            {PRODUCTS.filter((p) => !need || p.cat?.includes(need)).map((p) => (
               <article key={p.id} className="card flex flex-col">
                 <div className="aspect-[4/5] overflow-hidden"><Img src={p.image} tf={p.tf} label={p.n[i]} alt={p.n[i]} /></div>
                 <div className="flex flex-1 flex-col p-4">
@@ -159,7 +133,7 @@ export default function Store() {
                     {p.tags.map((g) => <span key={g[0]} className="rounded-full border border-gold/30 px-2 py-0.5 text-[11px] text-gold">{g[i]}</span>)}
                   </div>
                   <div className="mt-auto flex items-center justify-between pt-4">
-                    <span className="text-xl font-semibold text-gold">{dh(p.price)}</span>
+                    <span className="text-xl font-semibold text-gold">{dh(p.price)}{p.was > p.price && <s className="ms-2 text-sm font-normal text-cream/60">{dh(p.was)}</s>}</span>
                     <button className="btn-s" onClick={() => add(p.id)}>{t.addS}</button>
                   </div>
                 </div>
@@ -167,6 +141,8 @@ export default function Store() {
             ))}
           </div>
         </section>
+
+        <Reviews lang={lang} />
 
         <section id="why" className="mx-auto grid max-w-6xl gap-4 px-4 py-12 md:grid-cols-3">
           {t.whyList.map((w) => (
