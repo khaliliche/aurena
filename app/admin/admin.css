@@ -452,3 +452,52 @@
 }
 
 /* ===== AURENA ADMIN MOBILE REDESIGN END ===== */
+
+
+/* ===== AURENA PASSWORD TOGGLE START ===== */
+
+.au-admin .au-password-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.au-admin .au-password-wrap input {
+    width: 100%;
+    min-height: 48px;
+    padding-right: 52px !important;
+}
+
+.au-admin .au-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #a56c76;
+    cursor: pointer;
+}
+
+.au-admin .au-password-toggle:hover {
+    color: #642439;
+    background: #f5e5e5;
+}
+
+.au-admin .au-password-toggle:focus-visible {
+    outline: 2px solid #a56c76;
+}
+
+@media (max-width: 767px) {
+    .au-admin .au-password-wrap input {
+        font-size: 16px;
+    }
+}
+
+/* ===== AURENA PASSWORD TOGGLE END ===== */
