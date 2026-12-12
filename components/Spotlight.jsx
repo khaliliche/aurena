@@ -1,5 +1,6 @@
 import { SPOTLIGHT as S } from '../lib/spotlight'
 import { PRODUCTS } from '../lib/products'
+import { useCatalog } from "../lib/aurena-catalog"
 
 const ICONS = {
   leaf: <path d="M5 21c0-9 6-15 15-16-1 9-7 15-15 16zm0 0 8-8" />,
@@ -9,6 +10,8 @@ const ICONS = {
 }
 
 export default function Spotlight({ lang, onAdd }) {
+  const {products:PRODUCTS}=useCatalog()
+
   const p = PRODUCTS.find((x) => x.id === S.id)
   if (!p) return null
 

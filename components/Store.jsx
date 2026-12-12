@@ -4,6 +4,7 @@ import MotionEffects from './MotionEffects'
 import { useEffect, useRef, useState } from 'react'
 import { CONFIG } from '../lib/config'
 import { PRODUCTS, PACKS } from '../lib/products'
+import { useCatalog } from "../lib/aurena-catalog"
 import { T } from '../lib/i18n'
 import TopBar from './TopBar'
 import Reviews from './Reviews'
@@ -25,6 +26,12 @@ function Img({ eager = false, src, tf, label, alt = '' }) {
 }
 
 export default function Store() {
+  const {products: PRODUCTS,packs: PACKS,ready: catalogReady}=useCatalog()
+  const ALL=[...PRODUCTS,...PACKS]
+  const get=id=>ALL.find(x=>x.id===id)
+  const pending=useRef(false)
+  const orderRequest=useRef(null)
+  const [sending,setSending]=useState(false)
   const [lang, setLang] = useState('fr')
   const [cart, setCart] = useState({})
   const [open, setOpen] = useState(false)
@@ -78,29 +85,28 @@ export default function Store() {
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; prev?.focus?.() }
   }, [open])
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    const ph = f.phone.replace(/[\s.\-]/g, '')
-    if (!f.name.trim() || !f.city.trim() || !f.address.trim() || !/^(\+212|00212|0)[5-7]\d{8}$/.test(ph)) return setErr(T.fr && t.err)
-    const items = lines.map((l) => ({ id: l.x.id, name: l.x.n[0], qty: l.q, price: l.x.price }))
-    fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customer: f, items, subtotal, shipping, total, at: new Date().toISOString() }) }).catch(() => {})
-    const msg = [
-      '*Nouvelle commande AURENA*',
-      '',
-      `Nom : ${f.name}`,
-      '',
-      `Tél : ${f.phone}`,
-      '',
-      `Ville : ${f.city}`,
-      '',
-      `Adresse : ${f.address}`,
-      '',
-      ...items.map((x) => `${x.qty} x ${x.name} = ${x.qty * x.price} DH`).join('\n\n').split('\n'),
-      '',
-      `*Total : ${total} DH*`
-    ].join('\n')
-    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank')
-    setCart({}); setErr(''); setStep('done')
+    if(pending.current)return
+    if(!catalogReady)return setErr(lang==='ar'?'المرجو إعادة تحميل الصفحة':'Catalogue indisponible. Actualisez la page.')
+    const ph=f.phone.replace(/[\s.\-]/g,'')
+    if(!f.name.trim()||!f.city.trim()||!f.address.trim()||!/^((\+212|00212|0))[5-7]\d{8}$/.test(ph)||!lines.length)return setErr(t.err)
+    const items=lines.map(l=>({id:l.x.id,name:l.x.n[0],qty:l.q,price:l.x.price}))
+    const fingerprint=JSON.stringify({customer:f,items:items.map(x=>({id:x.id,qty:x.qty})),lang})
+    if(orderRequest.current?.fingerprint!==fingerprint)orderRequest.current={fingerprint,id:crypto.randomUUID()}
+    pending.current=true;setSending(true);setErr('')
+    const popup=window.open('about:blank','_blank')
+    if(popup)popup.opener=null
+    try{
+      const res=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:orderRequest.current.id,customer:f,items,language:lang})})
+      const data=await res.json()
+      if(!res.ok||!data.ok)throw Error(data.error||'Commande non enregistrée.')
+      const msg=['Nouvelle commande AURENA — '+data.reference,'','Nom : '+f.name,'Téléphone : '+f.phone,'Ville : '+f.city,'Adresse : '+f.address,'','Produits :',...items.map(x=>x.qty+' x '+x.name),'','Total : '+data.total+' DH','Paiement à la livraison'].join('\n')
+      const url='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg)
+      setCart({});setErr('');setStep('done');orderRequest.current=null
+      if(popup&&!popup.closed)popup.location.href=url;else window.location.href=url
+    }catch(error){if(popup&&!popup.closed)popup.close();setErr(lang==='ar'?'تعذر إرسال الطلب، حاول مرة أخرى.':'Commande non enregistrée. Réessayez dans un instant.')}
+    finally{pending.current=false;setSending(false)}
   }
 
   const totals = (
@@ -704,7 +710,7 @@ export default function Store() {
             ))}
 
             {step === 'form' && (
-                            <form onSubmit={submit} className="space-y-4">
+                            <form onSubmit={submit} aria-busy={sending} className="space-y-4">
 
                 <div className="mb-6 text-center">
 

@@ -1,4 +1,5 @@
 import { PRODUCTS, PACKS } from '../lib/products'
+import { useCatalog } from "../lib/aurena-catalog"
 import { REVIEWS, REVIEW_TOTAL } from '../lib/reviews'
 import { T } from '../lib/i18n'
 import { CONFIG } from '../lib/config'
@@ -11,12 +12,15 @@ const ICON = {
 }
 
 export default function Hero({ lang, Img }) {
+  const {products:liveProducts,packs:PACKS}=useCatalog()
+  const get=id=>liveProducts.find(x=>x.id===id)||{id,n:["AURENA","أورينا"],image:"/images/logo.webp",price:0}
+
   const ar = lang === 'ar'
   const t = T[lang]
   const i = ar ? 1 : 0
-  const pack = PACKS.find((p) => p.best) || PACKS[0]
+  const pack = PACKS.find(p=>p.best)||PACKS[0]||{id:"",items:[],n:["",""],price:0,image:"/images/logo.webp"}
   const worth = pack.items.reduce((s, id) => s + get(id).price, 0)
-  const pct = Math.round((1 - pack.price / worth) * 100)
+  const pct = worth ? Math.round((1-pack.price/worth)*100) : 0
   const trust = [
     ['cash', ar ? 'الدفع عند الاستلام' : 'Paiement à la livraison'],
     ['truck', ar ? 'التوصيل لكل المدن' : 'Livraison partout au Maroc'],
@@ -46,7 +50,7 @@ export default function Hero({ lang, Img }) {
     : "De la rose à l’huile d’argan, chaque soin AURENA est une invitation à prendre soin de vous, à vous aimer et à révéler votre éclat naturel."}
 </p>
 
-          <a href="#packs" className="mt-7 flex w-full max-w-md items-center gap-4 rounded-2xl border border-gold/30 bg-white/[.05] p-3 pe-5 text-start transition hover:border-gold/60">
+          {pack.id && (<a href="#packs" className="mt-7 flex w-full max-w-md items-center gap-4 rounded-2xl border border-gold/30 bg-white/[.05] p-3 pe-5 text-start transition hover:border-gold/60">
             <span className="h-16 w-16 shrink-0 overflow-hidden rounded-xl"><Img src={pack.image} label="A" alt="" /></span>
             <span className="flex-1">
               <span className="block text-xs uppercase tracking-wider text-gold">★ {ar ? 'الأكثر مبيعاً' : 'Le plus vendu'}</span>
@@ -54,7 +58,7 @@ export default function Hero({ lang, Img }) {
               <span className="text-sm"><b className="text-gold">{pack.price} {t.cur}</b> <s className="ms-1 text-cream/55">{worth} {t.cur}</s></span>
             </span>
             <span dir="ltr" className="rounded-full bg-ruby px-3 py-1 text-sm font-bold text-white ring-1 ring-gold/50">-{pct}%</span>
-          </a>
+          </a>)}
 
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href="#packs" className="btn px-8">{t.cta} <span aria-hidden="true" className="ms-2 rtl:rotate-180">→</span></a>
@@ -99,18 +103,18 @@ export default function Hero({ lang, Img }) {
 </div>
             <div className="absolute inset-x-0 bottom-0 hidden md:block bg-gradient-to-t from-wine-dark/90 to-transparent p-5 pt-16 text-center">
               <p className="font-display text-2xl text-cream">{oil.n[i]}</p>
-              <p className="text-sm font-semibold text-gold">{oil.price} {t.cur}</p>
+              {oil.price>0 && (<p className="text-sm font-semibold text-gold">{oil.price} {t.cur}</p>)}
             </div>
           </div>
 
-          <div className="float absolute -start-2 top-[18%] w-20 overflow-hidden rounded-2xl border border-gold/50 bg-wine-dark shadow-2xl sm:-start-12 sm:w-32">
+          {argan.price>0 && (<div className="float absolute -start-2 top-[18%] w-20 overflow-hidden rounded-2xl border border-gold/50 bg-wine-dark shadow-2xl sm:-start-12 sm:w-32">
             <div className="aspect-square"><Img src={argan.image} label="Argan" alt={argan.n[i]} /></div>
             <p className="px-2 py-1.5 text-center text-[11px] font-semibold text-gold">{argan.n[i]}</p>
-          </div>
-          <div className="float absolute -end-2 bottom-[22%] w-20 overflow-hidden rounded-2xl border border-gold/50 bg-wine-dark shadow-2xl [animation-delay:1.5s] sm:-end-10 sm:w-32">
+          </div>)}
+          {salt.price>0 && (<div className="float absolute -end-2 bottom-[22%] w-20 overflow-hidden rounded-2xl border border-gold/50 bg-wine-dark shadow-2xl [animation-delay:1.5s] sm:-end-10 sm:w-32">
             <div className="aspect-square"><Img src={salt.image} label="Sel" alt={salt.n[i]} /></div>
             <p className="px-2 py-1.5 text-center text-[11px] font-semibold text-gold">{salt.n[i]}</p>
-          </div>
+          </div>)}
 
           
           <div className="aurena-hero-ingredient aurena-ingredient-rose">
@@ -132,14 +136,14 @@ export default function Hero({ lang, Img }) {
           
           
 
-          <div className="aurena-hero-ingredient aurena-hero-scrub">
+          {get('gommage-visage').price>0 && (<div className="aurena-hero-ingredient aurena-hero-scrub">
             <img
               src={get('gommage-visage').image}
               alt={ar ? 'كوماج الوجه' : 'Gommage visage'}
               decoding="async"
             />
             <span>{ar ? 'كوماج الوجه' : 'Gommage visage'}</span>
-          </div>
+          </div>)}
 
           {CONFIG.shippingFee === 0 && <div className="absolute -top-3 end-6 flex h-20 w-20 rotate-12 flex-col items-center justify-center rounded-full bg-gold text-center text-wine-dark shadow-xl">
             <span className="text-[10px] font-bold uppercase leading-tight">{ar ? 'توصيل' : 'Livraison'}</span>

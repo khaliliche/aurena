@@ -1,4 +1,5 @@
 import Store from '../components/Store'
+import { CatalogProvider } from "../lib/aurena-catalog"
 import { PRODUCTS } from '../lib/products'
 import { SITE_URL, CONFIG } from '../lib/config'
 
@@ -18,7 +19,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
-      <Store />
+      <CatalogProvider><Store /></CatalogProvider>
     </>
   )
 }

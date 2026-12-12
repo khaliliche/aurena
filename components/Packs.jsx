@@ -2,6 +2,7 @@
 import { SwipeDots } from './MotionEffects'
 import { useEffect, useState } from 'react'
 import { PRODUCTS, PACKS } from '../lib/products'
+import { useCatalog } from "../lib/aurena-catalog"
 import { PROMO } from '../lib/promo'
 import { T } from '../lib/i18n'
 
@@ -28,6 +29,9 @@ function Countdown({ ar }) {
 }
 
 export default function Packs({ lang, onAdd, Img }) {
+  const {products:PRODUCTS,packs:PACKS}=useCatalog()
+  const get=id=>PRODUCTS.find(x=>x.id===id)
+
   const ar = lang === 'ar'
   const t = T[lang]
   const i = ar ? 1 : 0
