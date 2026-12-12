@@ -33,10 +33,8 @@ export default function Hero({ lang, Img }) {
       <div className="relative mx-auto flex flex-col max-w-6xl items-center gap-8 px-4 py-6 md:grid md:gap-12 md:grid-cols-[1.05fr_1fr] md:py-20">
         
 <div className="hero-in order-2 w-full md:order-none">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.2em] text-gold">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" /> {ar ? 'جمالك من الطبيعة' : 'LA BEAUTÉ AU NATUREL'}
-          </span>
-          <h1 className="aurena-brand-title font-display">
+          
+          <h1 className="aurena-brand-title aurena-desktop-headline font-display">
   {ar ? 'من خيرات الطبيعة' : 'La nature pour origine.'}
   <span className="aurena-brand-accent">
     {ar ? 'وبلمسة ديال الحب' : "L’amour pour signature."}
@@ -74,6 +72,13 @@ export default function Hero({ lang, Img }) {
 
           
         </div>
+
+        <h1 className="aurena-brand-title aurena-mobile-headline font-display">
+  {ar ? 'من خيرات الطبيعة' : 'La nature pour origine.'}
+  <span className="aurena-brand-accent">
+    {ar ? 'وبلمسة ديال الحب' : "L’amour pour signature."}
+  </span>
+</h1>
 
         <div className="relative mx-auto w-full max-w-md hero-in order-1 md:order-none [animation-delay:.15s]">
           <div aria-hidden="true" className="absolute -inset-3 rounded-full border border-gold/25 md:rounded-t-full" />
@@ -122,6 +127,18 @@ export default function Hero({ lang, Img }) {
               alt={ar ? 'القهوة' : 'Café'}
             />
             <span>{ar ? 'القهوة' : 'Café'}</span>
+          </div>
+
+          
+          
+
+          <div className="aurena-hero-ingredient aurena-hero-scrub">
+            <img
+              src={get('gommage-visage').image}
+              alt={ar ? 'كوماج الوجه' : 'Gommage visage'}
+              decoding="async"
+            />
+            <span>{ar ? 'كوماج الوجه' : 'Gommage visage'}</span>
           </div>
 
           {CONFIG.shippingFee === 0 && <div className="absolute -top-3 end-6 flex h-20 w-20 rotate-12 flex-col items-center justify-center rounded-full bg-gold text-center text-wine-dark shadow-xl">

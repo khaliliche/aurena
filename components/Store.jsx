@@ -84,7 +84,21 @@ export default function Store() {
     if (!f.name.trim() || !f.city.trim() || !f.address.trim() || !/^(\+212|00212|0)[5-7]\d{8}$/.test(ph)) return setErr(T.fr && t.err)
     const items = lines.map((l) => ({ id: l.x.id, name: l.x.n[0], qty: l.q, price: l.x.price }))
     fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customer: f, items, subtotal, shipping, total, at: new Date().toISOString() }) }).catch(() => {})
-    const msg = ['Nouvelle commande AURENA', '', ...items.map((x) => `${x.qty} x ${x.name} = ${x.qty * x.price} DH`), '', `Livraison: ${shipping ? shipping + ' DH' : 'Gratuite'}`, `Total: ${total} DH (paiement à la livraison)`, '', `Nom: ${f.name}`, `Tel: ${f.phone}`, `Ville: ${f.city}`, `Adresse: ${f.address}`].join('\n')
+    const msg = [
+      '*Nouvelle commande AURENA*',
+      '',
+      `Nom : ${f.name}`,
+      '',
+      `Tél : ${f.phone}`,
+      '',
+      `Ville : ${f.city}`,
+      '',
+      `Adresse : ${f.address}`,
+      '',
+      ...items.map((x) => `${x.qty} x ${x.name} = ${x.qty * x.price} DH`).join('\n\n').split('\n'),
+      '',
+      `*Total : ${total} DH*`
+    ].join('\n')
     window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank')
     setCart({}); setErr(''); setStep('done')
   }
@@ -240,27 +254,96 @@ export default function Store() {
 
         
 
-        <section id="products" className="mx-auto max-w-6xl px-4 py-12">
-          <div className="text-center"><p className="eyebrow">{lang === 'ar' ? 'منتجاتنا' : 'Nos produits'}</p><h2 className="sec-title">{t.prodT}</h2><div className="rule mx-auto mt-4 w-40" /></div>
-          <Needs value={need} onChange={setNeed} lang={lang} />
-          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
-            {PRODUCTS.filter((p) => !need || p.cat?.includes(need)).map((p) => (
-              <article key={p.id} className={`card flex flex-col salt-card ${p.id.startsWith('sel-') ? 'bath-product' : 'care-product'}`}>
-                <div className="product-shot"><Img src={p.image} tf={p.tf} label={p.n[i]} alt={p.n[i]} /></div>
-                <div className="flex flex-1 flex-col p-4">
-                  <h3 className="font-display text-xl leading-tight">{p.n[i]}</h3>
-                  {p.size && <p className="text-xs text-cream/70">{p.size}</p>}
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {p.tags.map((g) => <span key={g[0]} className="rounded-full border border-gold/30 px-2 py-0.5 text-[11px] text-gold">{g[i]}</span>)}
-                  </div>
-                  <div className="mt-auto flex items-center justify-between pt-4">
-                    <span className="text-xl font-semibold text-gold">{dh(p.price)}{p.was > p.price && <s className="ms-2 text-sm font-normal text-cream/60">{dh(p.was)}</s>}</span>
-                    <button className="btn-s" onClick={() => add(p.id)}>{t.addS}</button>
-                  </div>
-                </div>
-              </article>
-            ))}
+                <section id="products" className="aurena-collection">
+
+          <div className="text-center">
+
+            <p className="eyebrow">
+              AURENA COSMETICS
+            </p>
+
+            <h2 className="sec-title">
+              {t.prodT}
+            </h2>
+
+            <div className="rule mx-auto mt-3 w-12" />
+
           </div>
+
+          <Needs value={need} onChange={setNeed} lang={lang} />
+
+          <div
+            className="aurena-collection-track"
+            tabIndex={0}
+            role="region"
+            aria-label={t.prodT}
+          >
+
+            {PRODUCTS.filter((p) => !need || p.cat?.includes(need)).map((p) => (
+
+              <article key={p.id} className="aurena-collection-card">
+
+                <div className="aurena-collection-photo">
+
+                  <Img
+                    src={p.image}
+                    label={p.n[i]}
+                    alt={p.n[i]}
+                  />
+
+                </div>
+
+                <div className="aurena-collection-info">
+
+                  <h3 className="font-display">
+                    {p.n[i]}
+                  </h3>
+
+                  <div className="aurena-collection-purchase">
+
+                    <span className="aurena-collection-price">
+                      {dh(p.price)}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => add(p.id)}
+                      aria-label={`${t.add} ${p.n[i]}`}
+                      className="aurena-collection-add"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 7h14l2 14H3L5 7zM9 9V5a3 3 0 0 1 6 0v4" />
+                      </svg>
+
+                      <span>+</span>
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            ))}
+
+          </div>
+
+          <div className="aurena-collection-hint">
+            <span>←</span>
+            {lang === 'ar'
+              ? 'اسحبي لاكتشاف المجموعة'
+              : 'Glissez pour découvrir la collection'}
+            <span>→</span>
+          </div>
+
         </section>
 
         <Reviews lang={lang} />
