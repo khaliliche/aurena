@@ -43,10 +43,7 @@ export default function Spotlight({ lang, onAdd }) {
           <div className="relative aspect-square overflow-hidden bg-[#45101c]">
 
             <picture className="contents">
-              <source
-                srcSet={p.image.replace(/\.jpg$/, '.webp')}
-                type="image/webp"
-              />
+              
 
               <img
                 src={p.image}

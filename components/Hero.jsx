@@ -34,12 +34,21 @@ export default function Hero({ lang, Img }) {
         
 <div className="hero-in order-2 w-full md:order-none">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.2em] text-gold">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" /> {ar ? 'مستحضرات تجميل طبيعية' : 'Cosmétiques naturels'}
+            <span className="h-1.5 w-1.5 rounded-full bg-gold" /> {ar ? 'جمالك من الطبيعة' : 'LA BEAUTÉ AU NATUREL'}
           </span>
-          <h1 className="mt-5 font-display text-5xl leading-[1.05] gold-text md:text-7xl">{t.hero}</h1>
-          <p className="mt-5 max-w-md text-lg text-cream/80">{t.sub}</p>
+          <h1 className="aurena-brand-title font-display">
+  {ar ? 'من خيرات الطبيعة' : 'La nature pour origine.'}
+  <span className="aurena-brand-accent">
+    {ar ? 'وبلمسة ديال الحب' : "L’amour pour signature."}
+  </span>
+</h1>
+          <p className="aurena-brand-description">
+  {ar
+    ? 'من الورد وزيت أركان، خلقنا أورينا باش كل لحظة عناية براسك تولي لحظة حب. حيت جمالك طبيعي، وانتي تستاهلي الأفضل.'
+    : "De la rose à l’huile d’argan, chaque soin AURENA est une invitation à prendre soin de vous, à vous aimer et à révéler votre éclat naturel."}
+</p>
 
-          <a href="#packs" className="mt-7 flex max-w-md items-center gap-4 rounded-2xl border border-gold/30 bg-white/[.05] p-3 pe-5 transition hover:border-gold/60">
+          <a href="#packs" className="mt-7 flex w-full max-w-md items-center gap-4 rounded-2xl border border-gold/30 bg-white/[.05] p-3 pe-5 text-start transition hover:border-gold/60">
             <span className="h-16 w-16 shrink-0 overflow-hidden rounded-xl"><Img src={pack.image} label="A" alt="" /></span>
             <span className="flex-1">
               <span className="block text-xs uppercase tracking-wider text-gold">★ {ar ? 'الأكثر مبيعاً' : 'Le plus vendu'}</span>
@@ -49,13 +58,13 @@ export default function Hero({ lang, Img }) {
             <span dir="ltr" className="rounded-full bg-ruby px-3 py-1 text-sm font-bold text-white ring-1 ring-gold/50">-{pct}%</span>
           </a>
 
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href="#packs" className="btn px-8">{t.cta} <span aria-hidden="true" className="ms-2 rtl:rotate-180">→</span></a>
             <a href="#products" className="btn-o">{t.products}</a>
           </div>
 
           {REVIEWS.length > 0 && REVIEW_TOTAL > 0 && (
-            <p className="mt-6 flex items-center gap-3 text-sm text-cream/80">
+            <p className="mt-6 flex items-center justify-center gap-3 text-sm text-cream/80">
               <span className="flex -space-x-2 rtl:space-x-reverse">
                 {REVIEWS.slice(0, 4).map((r, k) => <span key={k} className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-wine-dark bg-gold text-xs font-bold text-wine-dark">{r.name.trim()[0]}</span>)}
               </span>
@@ -96,6 +105,23 @@ export default function Hero({ lang, Img }) {
           <div className="float absolute -end-2 bottom-[22%] w-20 overflow-hidden rounded-2xl border border-gold/50 bg-wine-dark shadow-2xl [animation-delay:1.5s] sm:-end-10 sm:w-32">
             <div className="aspect-square"><Img src={salt.image} label="Sel" alt={salt.n[i]} /></div>
             <p className="px-2 py-1.5 text-center text-[11px] font-semibold text-gold">{salt.n[i]}</p>
+          </div>
+
+          
+          <div className="aurena-hero-ingredient aurena-ingredient-rose">
+            <img
+              src="/images/ingredients/rose.webp"
+              alt={ar ? 'الورد' : 'Rose'}
+            />
+            <span>{ar ? 'الورد' : 'Rose'}</span>
+          </div>
+
+          <div className="aurena-hero-ingredient aurena-ingredient-coffee">
+            <img
+              src="/images/ingredients/coffee.webp"
+              alt={ar ? 'القهوة' : 'Café'}
+            />
+            <span>{ar ? 'القهوة' : 'Café'}</span>
           </div>
 
           {CONFIG.shippingFee === 0 && <div className="absolute -top-3 end-6 flex h-20 w-20 rotate-12 flex-col items-center justify-center rounded-full bg-gold text-center text-wine-dark shadow-xl">

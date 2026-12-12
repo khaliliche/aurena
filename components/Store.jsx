@@ -1,4 +1,5 @@
 'use client'
+import OurStory from './OurStory'
 import MotionEffects from './MotionEffects'
 import { useEffect, useRef, useState } from 'react'
 import { CONFIG } from '../lib/config'
@@ -20,7 +21,7 @@ function Img({ eager = false, src, tf, label, alt = '' }) {
   const ref = useRef(null)
   useEffect(() => { const e = ref.current; if (e && e.complete && e.naturalWidth === 0) setBad(true) }, [])
   if (bad) return <div className="ph">{label}</div>
-  return <picture className="contents"><source srcSet={src.replace(/\.jpg$/, '.webp')} type="image/webp" /><img ref={ref} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={eager ? 'high' : 'auto'} onError={() => setBad(true)} style={tf ? { transform: tf } : undefined} className="h-full w-full object-cover" /></picture>
+  return <picture className="contents"><img ref={ref} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={eager ? 'high' : 'auto'} onError={() => setBad(true)} style={tf ? { transform: tf } : undefined} className="h-full w-full object-cover" /></picture>
 }
 
 export default function Store() {
@@ -244,7 +245,7 @@ export default function Store() {
           <Needs value={need} onChange={setNeed} lang={lang} />
           <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
             {PRODUCTS.filter((p) => !need || p.cat?.includes(need)).map((p) => (
-              <article key={p.id} className={`card flex flex-col ${p.id.startsWith('sel-') ? 'salt-card' : ''}`}>
+              <article key={p.id} className={`card flex flex-col salt-card ${p.id.startsWith('sel-') ? 'bath-product' : 'care-product'}`}>
                 <div className="product-shot"><Img src={p.image} tf={p.tf} label={p.n[i]} alt={p.n[i]} /></div>
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className="font-display text-xl leading-tight">{p.n[i]}</h3>
@@ -265,6 +266,7 @@ export default function Store() {
         <Reviews lang={lang} />
 
         
+        <OurStory lang={lang} />
       </main>
 
                   <footer className="relative mt-6 border-t border-gold/20 bg-[#190609] px-4 pb-28 pt-6 text-center md:pb-6">
@@ -302,6 +304,10 @@ export default function Store() {
             </a>
 
             <a href="#packs">Packs</a>
+
+<a href="#notre-histoire">
+  {lang === 'ar' ? 'قصتنا' : 'Notre histoire'}
+</a>
 
             <a href="#quality">
               {lang === 'ar' ? 'الجودة' : 'Qualité'}
