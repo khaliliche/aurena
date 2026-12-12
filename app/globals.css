@@ -3655,7 +3655,7 @@ html[dir="rtl"] #top .aurena-mobile-headline .aurena-brand-accent {
 
 /* Compact ivory product cards */
 
-#products .aurena-collection-track > article {
+#products .aurena-collection-row > article {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -3862,3 +3862,142 @@ html[dir="rtl"] #top .aurena-mobile-headline .aurena-brand-accent {
 }
 
 /* ===== AURENA COLLECTION SWIPE END ===== */
+
+
+/* ===== AURENA INDEPENDENT ROWS START ===== */
+
+#products .aurena-collection-track {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+}
+
+#products .aurena-collection-row {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 2px 0 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+#products .aurena-collection-row::-webkit-scrollbar {
+    display: none;
+}
+
+#products .aurena-collection-row > article {
+    flex: 0 0 43%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+/* Price and basket button on the same line */
+
+#products .aurena-collection-card .aurena-collection-purchase {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+
+    #products .aurena-collection-row {
+        gap: 9px;
+    }
+
+    #products .aurena-collection-row > article {
+        flex-basis: 46%;
+    }
+
+}
+
+/* Tablets */
+
+@media (min-width: 768px) {
+
+    #products .aurena-collection-row {
+        gap: 16px;
+    }
+
+    #products .aurena-collection-row > article {
+        flex-basis: 28%;
+    }
+
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+
+    #products .aurena-collection-row {
+        gap: 18px;
+        scrollbar-width: thin;
+    }
+
+    #products .aurena-collection-row > article {
+        flex-basis: 205px;
+    }
+
+}
+
+/* ===== AURENA INDEPENDENT ROWS END ===== */
+
+
+/* ===== AURENA SCRUB CIRCLE FIX START ===== */
+
+#top .aurena-hero-scrub {
+    --scrub-size: 58px;
+    width: var(--scrub-size) !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+#top .aurena-hero-scrub img {
+    display: block !important;
+    width: var(--scrub-size) !important;
+    height: var(--scrub-size) !important;
+    min-width: var(--scrub-size) !important;
+    max-width: var(--scrub-size) !important;
+    aspect-ratio: 1 / 1 !important;
+    flex-shrink: 0;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 50% !important;
+    border: 1.5px solid #d5a477;
+    box-sizing: border-box;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+
+@media (max-width: 767px) {
+
+    #top .aurena-hero-scrub {
+        --scrub-size: clamp(44px, 14vw, 56px);
+    }
+
+}
+
+/* ===== AURENA SCRUB CIRCLE FIX END ===== */

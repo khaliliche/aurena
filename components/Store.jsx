@@ -278,14 +278,23 @@ export default function Store() {
 
           <Needs value={need} onChange={setNeed} lang={lang} />
 
-          <div
-            className="aurena-collection-track"
-            tabIndex={0}
-            role="region"
-            aria-label={t.prodT}
-          >
-
-            {PRODUCTS.filter((p) => !need || p.cat?.includes(need)).map((p) => (
+          <div className="aurena-collection-track">
+  {[0, 1].map((rowIndex) => (
+    <div
+      key={rowIndex}
+      className="aurena-collection-row"
+      tabIndex={0}
+      role="region"
+      aria-label={
+        lang === 'ar'
+          ? `مجموعة ${rowIndex + 1}`
+          : `Collection ${rowIndex + 1}`
+      }
+    >
+      {(PRODUCTS.filter((p) => !need || p.cat?.includes(need)))
+        .filter((_, index) => index % 2 === rowIndex)
+        .map((p) => (
+          
 
               <article key={p.id} className="aurena-collection-card">
 
@@ -336,11 +345,12 @@ export default function Store() {
 
                 </div>
 
-              </article>
-
-            ))}
-
-          </div>
+              
+          </article>
+        ))}
+    </div>
+  ))}
+</div>
 
           <div className="aurena-collection-hint">
             <span>←</span>
