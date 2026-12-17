@@ -1,7 +1,7 @@
 import path from 'path'
 import { fileURLToPath } from 'url'
 const prod = process.env.NODE_ENV === 'production'
-const csp = ["default-src 'self'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self' data:", "connect-src 'self'", "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'"].join('; ')
+const csp = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://connect.facebook.net", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://www.facebook.com", "font-src 'self' data:", "connect-src 'self' https://www.facebook.com", "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'"].join('; ')
 const security = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
