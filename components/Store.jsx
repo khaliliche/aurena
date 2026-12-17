@@ -1,4 +1,5 @@
 'use client'
+import { trackMeta } from '../lib/meta-pixel'
 import OurStory from './OurStory'
 import MotionEffects from './MotionEffects'
 import { useEffect, useRef, useState } from 'react'
@@ -62,7 +63,24 @@ export default function Store() {
   const subtotal = lines.reduce((s, l) => s + l.x.price * l.q, 0)
   const shipping = count ? CONFIG.shippingFee : 0
   const total = subtotal + shipping
-  const inc = (id) => setCart((c) => ({ ...c, [id]: (c[id] || 0) + 1 }))
+  const inc = (id) => {
+    const product = get(id)
+
+    setCart((c) => ({
+      ...c,
+      [id]: (c[id] || 0) + 1
+    }))
+
+    if (product) {
+      trackMeta('AddToCart', {
+        content_ids: [String(product.id)],
+        content_type: 'product',
+        currency: 'MAD',
+        value: Number(product.price),
+        num_items: 1
+      })
+    }
+  }
   const dec = (id) => setCart((c) => { const n = { ...c }; if ((n[id] || 0) <= 1) delete n[id]; else n[id] -= 1; return n })
   const add = (id) => { inc(id); setToast(true); setTimeout(() => setToast(false), 1300) }
   const close = () => { setOpen(false); if (step === 'done') setStep('cart') }
@@ -101,6 +119,11 @@ export default function Store() {
       const res=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:orderRequest.current.id,customer:f,items,language:lang})})
       const data=await res.json()
       if(!res.ok||!data.ok)throw Error(data.error||'Commande non enregistrée.')
+
+      trackMeta('Lead', {
+        content_ids: items.map(x => String(x.id)),
+        num_items: items.reduce((sum, x) => sum + x.qty, 0)
+      }, data.reference || orderRequest.current.id)
       const msg=['Nouvelle commande AURENA — '+data.reference,'','Nom : '+f.name,'Téléphone : '+f.phone,'Ville : '+f.city,'Adresse : '+f.address,'','Produits :',...items.map(x=>x.qty+' x '+x.name),'','Total : '+data.total+' DH','Paiement à la livraison'].join('\n')
       const url='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg)
       setCart({});setErr('');setStep('done');orderRequest.current=null
@@ -715,7 +738,15 @@ export default function Store() {
                   ))}
                 </ul>
                 {totals}
-                <button className="btn mt-4 w-full" onClick={() => setStep('form')}>{t.checkout}</button>
+                <button className="btn mt-4 w-full" onClick={() => {
+    trackMeta('InitiateCheckout', {
+      currency: 'MAD',
+      value: lines.reduce((sum, l) => sum + Number(l.x.price) * l.q, 0),
+      content_ids: lines.map(l => String(l.x.id)),
+      num_items: lines.reduce((sum, l) => sum + l.q, 0)
+    })
+    setStep('form')
+  }}>{t.checkout}</button>
               </>
             ))}
 

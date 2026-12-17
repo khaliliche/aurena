@@ -1,3 +1,5 @@
+import MetaPixel from '../components/MetaPixel'
+import { Suspense } from 'react'
 import './globals.css'
 import { Cormorant_Garamond, Inter, Tajawal } from 'next/font/google'
 import { SITE_URL } from '../lib/config'
@@ -112,7 +114,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr" suppressHydrationWarning className={`${display.variable} ${body.variable} ${ar.variable}`}>
-      <body>{children}</body>
+      <body>{children}<Suspense fallback={null}><MetaPixel /></Suspense></body>
     </html>
   )
 }
