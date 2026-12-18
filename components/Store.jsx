@@ -124,6 +124,14 @@ export default function Store() {
         content_ids: items.map(x => String(x.id)),
         num_items: items.reduce((sum, x) => sum + x.qty, 0)
       }, data.reference || orderRequest.current.id)
+
+      trackMeta('Purchase', {
+        currency: 'MAD',
+        value: Number(data.total),
+        content_type: 'product',
+        content_ids: items.map(x => String(x.id)),
+        num_items: items.reduce((sum, x) => sum + x.qty, 0)
+      }, data.reference || orderRequest.current.id)
       const msg=['Nouvelle commande AURENA — '+data.reference,'','Nom : '+f.name,'Téléphone : '+f.phone,'Ville : '+f.city,'Adresse : '+f.address,'','Produits :',...items.map(x=>x.qty+' x '+x.name),'','Total : '+data.total+' DH','Paiement à la livraison'].join('\n')
       const url='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg)
       setCart({});setErr('');setStep('done');orderRequest.current=null
